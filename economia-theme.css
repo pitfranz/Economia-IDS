@@ -73,3 +73,15 @@ figure, .pdf-sheet, .pdf-canvas-wrap canvas { background: white; }
     --pale: #f2f2f2; --line: #bbb;
   }
 }
+
+/* Keep the theme control available as readers scroll. */
+@media screen {
+  .theme-toggle {
+    position: fixed;
+    top: max(12px, env(safe-area-inset-top));
+    right: max(16px, env(safe-area-inset-right));
+    z-index: 20;
+    white-space: nowrap;
+  }
+  .topbar { padding-right: 145px; }
+}
