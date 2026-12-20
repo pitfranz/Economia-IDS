@@ -1,0 +1,75 @@
+/* Shared visual theme for Economia IDS. */
+:root {
+  color-scheme: dark;
+  --bg: #070707;
+  --paper: #0e0e0d;
+  --ink: #d5d1c7;
+  --muted: #a7a399;
+  --line: #2b2a27;
+  --accent: var(--ink);
+  --pale: #191816;
+  --hover: #252421;
+  --radius: 0px;
+  --max: 1400px;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --heading: Sora, system-ui, sans-serif;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #faf8f3;
+  --paper: #f0ede5;
+  --ink: #25231e;
+  --muted: #615d54;
+  --line: #c9c4b8;
+  --pale: #e8e4d9;
+  --hover: #ded8cb;
+}
+:root[data-theme="light"] .theme-mode-dark,
+:root:not([data-theme="light"]) .theme-mode-light { display: none; }
+::selection { background: var(--ink); color: var(--bg); }
+body { font-size: 16px; }
+h1, h2, h3, h4, .file h2, .contents h2 {
+  font-family: var(--heading);
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+h1 { font-size: clamp(1.7rem, 3.5vw, 2.65rem); }
+h2 { font-size: clamp(1.3rem, 2.2vw, 1.8rem); }
+.topbar, .brand, .topnote, .stat, .stat span, .eyebrow, .num,
+.navlink, .sidebar-foot, .chapter-number, .footer, .pdf-status {
+  font-family: var(--mono);
+}
+.topbar { gap: 12px; }
+.topnote { margin-inline-start: auto; }
+.mark { border-radius: 0; font: 600 14px var(--mono); background: var(--ink); color: var(--bg); }
+.btn, .printbtn, .navlink {
+  border: 0;
+  border-left: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--pale);
+  color: var(--ink);
+  min-height: 44px;
+  align-content: center;
+  font: 500 12px/1.35 var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.btn.primary, .navlink[aria-current="page"] { background: var(--ink); color: var(--bg); }
+.btn:hover, .printbtn:hover, .navlink:hover { background: var(--hover); color: var(--ink); filter: none; }
+.file, .contents, .chapter, .callout, .notice, .table-wrap,
+figure, .pdf-reader, .pdf-controls input { border-radius: 0; }
+.chapter { background: transparent; border-width: 1px 0 0; padding-inline: 0; }
+tbody tr:nth-child(even) { background: var(--pale); }
+.skip { background: var(--paper); }
+.pdf-reader::backdrop { background: rgb(0 0 0 / 75%); }
+figure, .pdf-sheet, .pdf-canvas-wrap canvas { background: white; }
+@media (max-width: 760px) {
+  .navlink { min-height: 44px; }
+  .chapter { padding-inline: 0; }
+}
+@media print {
+  :root, :root[data-theme="light"] {
+    --bg: white; --paper: white; --ink: black; --muted: #333;
+    --pale: #f2f2f2; --line: #bbb;
+  }
+}
