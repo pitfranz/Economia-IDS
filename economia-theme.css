@@ -85,3 +85,19 @@ figure, .pdf-sheet, .pdf-canvas-wrap canvas { background: white; }
   }
   .topbar { padding-right: 145px; }
 }
+
+/* La navigazione resta su una riga. */
+@media screen {
+  .wrap > .topbar {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 12px;
+    padding-inline: 0;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .topbar > :is(.brand, .topnote, .printbtn) { flex-shrink: 0; white-space: nowrap; }
+  .topbar > .theme-toggle { position: static; z-index: auto; margin-inline-start: auto; }
+  .topbar :focus-visible { outline-offset: -3px; }
+}
